@@ -24,56 +24,146 @@ body {
   border-bottom: 1px solid transparent;
   transition: border-color var(--transition-default);
 }
-/* Модификатор для состояния при скролле — добавит JS */
+
 .header--scrolled {
   border-bottom-color: var(--color-surface);
 }
+
 .header__inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  min-height: 80px;
+  gap: 16px;
+  min-height: 64px; /* мобильная высота шапки — 64px, десктопная 80px */
 }
+
 .header__logo {
-  font-size: 1.25rem;
+  font-size: 1.125rem;
   font-weight: var(--fw-bold);
   letter-spacing: -0.02em;
+  transition: opacity var(--transition-default);
 }
+
 .header__logo:hover {
   opacity: 0.7;
 }
+
+/* --- Бургер: видим на мобилке (базовый уровень) --- */
+.header__burger {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px; /* минимальный тач-таргет по гайдлайнам — 44×44px */
+  height: 44px;
+  padding: 0;
+  z-index: 110; /* выше оверлея меню */
+}
+
+.header__burger-line {
+  display: block;
+  width: 24px;
+  height: 2px;
+  margin-inline: auto;
+  background-color: var(--color-text-main);
+  border-radius: 2px;
+  transition:
+    transform var(--transition-default),
+    opacity var(--transition-default);
+}
+
+/* Модификатор состояния --active (переключит JS) */
+.header__burger--active .header__burger-line:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.header__burger--active .header__burger-line:nth-child(2) {
+  opacity: 0;
+}
+
+.header__burger--active .header__burger-line:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+/* --- Навигация: мобильное состояние — выезжающая панель --- */
 .header__nav {
-  display: none; /* мобильный: скрыто, откроется по бургеру */
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 64px 24px 32px;
+  background-color: var(--color-bg);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity var(--transition-default),
+    visibility var(--transition-default);
+  z-index: 90; /* ниже бургера (110) и шапки не мешает */
+}
+
+.header__nav--open {
+  opacity: 1;
+  visibility: visible;
 }
 
 .header__list {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 40px;
+  gap: 32px;
 }
+
 .header__link {
-  font-size: 1rem;
+  font-size: 1.25rem;
   font-weight: var(--fw-semibold);
   transition: color var(--transition-default);
 }
+
 .header__link:hover {
   color: var(--color-text-muted);
 }
+
+/* ==========================================================================
+   Header — Tablet and up (768px+)
+   ========================================================================== */
 @media (min-width: 768px) {
-  .header__nav {
-    display: flex;
+  .header__inner {
+    min-height: 80px;
+  }
+
+  .header__logo {
+    font-size: 1.25rem;
   }
 
   .header__burger {
     display: none;
   }
 
+  .header__nav {
+    position: static; /* возвращаем в поток — на десктопе это просто меню справа */
+    flex-direction: row;
+    padding: 0;
+    opacity: 1;
+    visibility: visible;
+    background-color: transparent;
+  }
+
   .header__list {
+    flex-direction: row;
+    align-items: center;
     gap: 32px;
+  }
+
+  .header__link {
+    font-size: 1rem;
   }
 }
 
+/* ==========================================================================
+   Header — Desktop (1024px+)
+   ========================================================================== */
 @media (min-width: 1024px) {
   .header__list {
     gap: 48px;
