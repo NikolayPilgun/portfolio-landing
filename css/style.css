@@ -13,3 +13,69 @@ body {
   margin-inline: auto;
   padding-inline: var(--container-padding);
 }
+/* ==========================================================================
+   Header
+   ========================================================================== */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--color-bg);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--transition-default);
+}
+/* Модификатор для состояния при скролле — добавит JS */
+.header--scrolled {
+  border-bottom-color: var(--color-surface);
+}
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 80px;
+}
+.header__logo {
+  font-size: 1.25rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.02em;
+}
+.header__logo:hover {
+  opacity: 0.7;
+}
+.header__nav {
+  display: none; /* мобильный: скрыто, откроется по бургеру */
+}
+
+.header__list {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+.header__link {
+  font-size: 1rem;
+  font-weight: var(--fw-semibold);
+  transition: color var(--transition-default);
+}
+.header__link:hover {
+  color: var(--color-text-muted);
+}
+@media (min-width: 768px) {
+  .header__nav {
+    display: flex;
+  }
+
+  .header__burger {
+    display: none;
+  }
+
+  .header__list {
+    gap: 32px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .header__list {
+    gap: 48px;
+  }
+}

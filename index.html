@@ -24,7 +24,31 @@
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
-    <!-- Сюда будем последовательно добавлять секции -->
+    <header class="header">
+      <div class="container header__inner">
+        <a class="header__logo" href="/" aria-label="Homepage">Logo</a>
+
+        <button
+          class="header__burger"
+          type="button"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="primary-navigation"
+        >
+          <span class="header__burger-line" aria-hidden="true"></span>
+          <span class="header__burger-line" aria-hidden="true"></span>
+          <span class="header__burger-line" aria-hidden="true"></span>
+        </button>
+
+        <nav class="header__nav" id="primary-navigation" aria-label="Main navigation">
+          <ul class="header__list">
+            <li class="header__item"><a class="header__link" href="#about">About</a></li>
+            <li class="header__item"><a class="header__link" href="#work">Work</a></li>
+            <li class="header__item"><a class="header__link" href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
 
     <!-- Scripts -->
     <script src="js/main.js" defer></script>
