@@ -54,6 +54,57 @@
         </nav>
       </div>
     </header>
+    <!-- ======================================================================
+         Hero Section
+         ====================================================================== -->
+    <main>
+      <section class="hero" id="about">
+        <div class="container hero__inner">
+          <!-- Текстовый контент -->
+          <div class="hero__content">
+            <span class="hero__eyebrow">Branding | Image making</span>
+            <h1 class="hero__title">Visual Designer</h1>
+            <p class="hero__description">
+              This is a template Figma file, turned into code using Anima. Learn more at
+              <a
+                href="https://animaapp.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="hero__inline-link"
+                >AnimaApp.com</a
+              >
+            </p>
+            <a href="#contact" class="btn btn--primary">Contact</a>
+          </div>
+
+          <!-- Графическая композиция -->
+          <div class="hero__visual" aria-hidden="true">
+            <div class="hero__art">
+              <!-- Смещенная подложка-тень -->
+              <div class="hero__art-backdrop"></div>
+
+              <!-- Контейнер портрета с арочной маской -->
+              <div class="hero__art-frame">
+                <!-- Путь к вашему сохраненному изображению портрета -->
+                <img
+                  src="assets/images/hero-portrait.jpg"
+                  alt=""
+                  class="hero__art-img"
+                  width="360"
+                  height="440"
+                  loading="eager"
+                  fetchpriority="high"
+                />
+              </div>
+
+              <!-- Декоративные геометрические фигуры -->
+              <span class="hero__shape hero__shape--top-right"></span>
+              <span class="hero__shape hero__shape--bottom-left"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
 
     <!-- Scripts -->
     <script src="js/main.js" defer></script>

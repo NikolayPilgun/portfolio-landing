@@ -13,6 +13,40 @@ body {
   margin-inline: auto;
   padding-inline: var(--container-padding);
 }
+
+/* ==========================================================================
+   Components: Buttons
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 42px;
+  font-size: 1.125rem;
+  font-weight: var(--fw-semibold);
+  line-height: 1;
+  border-radius: var(--radius-sm);
+  transition:
+    background-color var(--transition-default),
+    transform var(--transition-default),
+    box-shadow var(--transition-default);
+  cursor: pointer;
+}
+
+.btn--primary {
+  background-color: var(--color-text-main);
+  color: var(--color-bg);
+}
+
+.btn--primary:hover {
+  background-color: #000000;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.btn--primary:active {
+  transform: translateY(0);
+}
 /* ==========================================================================
    Header
    ========================================================================== */
@@ -167,5 +201,168 @@ body {
 @media (min-width: 1024px) {
   .header__list {
     gap: 48px;
+  }
+}
+
+/* ==========================================================================
+   Hero Section (Mobile Base)
+   ========================================================================== */
+.hero {
+  padding-block: 40px 60px;
+  overflow: hidden; /* Защита от выпадения абсолютных декоративных фигур */
+}
+
+.hero__inner {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 48px;
+}
+/* --- Текстовый блок --- */
+.hero__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hero__eyebrow {
+  font-size: 1rem;
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-main);
+  margin-bottom: 12px;
+  letter-spacing: -0.01em;
+}
+
+.hero__title {
+  /* Плавный размер шрифта: минимум 38px, оптимум 7vw, максимум 68px */
+  font-size: clamp(2.375rem, 1.7rem + 3.5vw, 4.25rem);
+  font-weight: var(--fw-bold);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--color-text-main);
+  margin-bottom: 24px;
+}
+
+.hero__description {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  max-width: 480px;
+  margin-bottom: 36px;
+}
+
+.hero__inline-link {
+  color: var(--color-text-main);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color var(--transition-default);
+}
+
+.hero__inline-link:hover {
+  color: var(--color-accent-red);
+}
+/* --- Графический блок (Арт) --- */
+.hero__visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+/* Контейнер сцены с фиксированным соотношением сторон */
+.hero__art {
+  position: relative;
+  width: 100%;
+  max-width: 340px; /* Базовая ширина на мобилках */
+}
+/* Смещенная фоновая подложка (эффект постера) */
+.hero__art-backdrop {
+  position: absolute;
+  inset: 0;
+  transform: translate(14px, 14px);
+  border: 1px solid var(--color-accent-peach);
+  border-radius: var(--radius-arch);
+  background-color: var(--color-surface);
+  z-index: 1;
+}
+/* Рамка с маской под арку */
+.hero__art-frame {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  aspect-ratio: 3 / 4; /* Пропорция арки */
+  border-radius: var(--radius-arch);
+  overflow: hidden;
+  background-color: #d8d8d8; /* Плейсхолдер до загрузки */
+}
+.hero__art-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+/* Базовый класс для геометрических фигур */
+.hero__shape {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* 1. Красный сектор круга (четверть) справа вверху */
+.hero__shape--top-right {
+  top: -12px;
+  right: -16px;
+  width: 64px;
+  height: 64px;
+  background-color: var(--color-accent-red);
+  /* Делаем четверть круга: верхний правый угол круглый, остальные острые */
+  border-radius: 0 100% 0 0;
+}
+
+/* 2. Изумрудная фигура слева внизу */
+.hero__shape--bottom-left {
+  bottom: -16px;
+  left: -20px;
+  width: 56px;
+  height: 56px;
+  background-color: var(--color-accent-green);
+  /* Скругление двух диагональных углов */
+  border-radius: 20px 0 20px 0;
+}
+/* ==========================================================================
+   Hero — Desktop (1024px+)
+   ========================================================================== */
+@media (min-width: 1024px) {
+  .hero {
+    padding-block: 80px 100px;
+  }
+
+  .hero__inner {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr; /* Тексту чуть больше места, чем арту */
+    align-items: center;
+    gap: 64px;
+  }
+
+  .hero__art {
+    max-width: 400px;
+    margin-left: auto; /* Прижимаем графику к правому краю контейнера */
+  }
+
+  .hero__art-backdrop {
+    transform: translate(20px, 20px);
+  }
+
+  .hero__shape--top-right {
+    top: -20px;
+    right: -24px;
+    width: 88px;
+    height: 88px;
+  }
+
+  .hero__shape--bottom-left {
+    bottom: -24px;
+    left: -28px;
+    width: 72px;
+    height: 72px;
+    border-radius: 28px 0 28px 0;
   }
 }
