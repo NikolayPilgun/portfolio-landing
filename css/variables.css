@@ -1,0 +1,28 @@
+/* css/variables.css */
+:root {
+  /* Цветовая палитра */
+  --color-bg: #ffffff;
+  --color-surface: #f3f3f3;
+  --color-text-main: #2d2d2d;
+  --color-text-muted: #6b6b6b;
+
+  /* Акцентные цвета иллюстраций */
+  --color-accent-peach: #f5a89e;
+  --color-accent-red: #f15a3b;
+  --color-accent-green: #009366;
+
+  /* Типографика */
+  --font-family-base: 'Epilogue', sans-serif;
+  --fw-regular: 400;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* Сетка и контейнер */
+  --container-max-width: 1200px;
+  --container-padding: 24px;
+
+  /* Радиусы и переходы */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --transition-default: 0.25s ease-in-out;
+}

@@ -1,0 +1,15 @@
+/* css/style.css */
+body {
+  font-family: var(--font-family-base);
+  font-weight: var(--fw-regular);
+  color: var(--color-text-main);
+  background-color: var(--color-bg);
+}
+
+/* Ограничивающий контейнер для центрирования контента */
+.container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin-inline: auto;
+  padding-inline: var(--container-padding);
+}
