@@ -366,3 +366,86 @@ body {
     border-radius: 28px 0 28px 0;
   }
 }
+/* ==========================================================================
+   Brand Strip (Mobile Base)
+   ========================================================================== */
+.brands {
+  padding-block: 40px;
+  border-top: 1px solid var(--color-accent-peach);
+  border-bottom: 1px solid var(--color-accent-peach);
+}
+
+.brands__list {
+  display: flex;
+  flex-wrap: wrap; /* позволяем переносить на узких экранах */
+  align-items: center;
+  justify-content: center;
+  column-gap: 32px;
+  row-gap: 24px;
+}
+/* Мобильно: 5 логотипов не влезут в строку — держим их рядами по 3 и по 2 */
+.brands__item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 1 auto;
+}
+/* Обёртка: задаёт высоту логотипа и цвет */
+.brands__logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px; /* мобильная высота */
+  color: var(--color-text-muted);
+  opacity: 0.75;
+  transition:
+    color var(--transition-default),
+    opacity var(--transition-default);
+}
+/* Сами SVG подчиняются обёртке */
+.brands__svg {
+  height: 100%;
+  width: auto; /* ширину берём из viewBox — пропорции не искажаются */
+  display: block;
+}
+/* Индивидуальные пропорции: viewBox делает это сам, но оптический вес правим */
+.brands__svg--samsung {
+  height: 16px; /* широкий и плоский — визуально крупнее */
+}
+
+.brands__svg--apple {
+  height: 26px;
+}
+/* Партнёрская полоса не должна реагировать на hover как интерактив,
+   но мягкая подсветка напоминает о "клиентской базе" */
+.brands__item:hover .brands__logo {
+  color: var(--color-text-main);
+  opacity: 1;
+}
+/* ==========================================================================
+   Brand Strip — Desktop (1024px+)
+   ========================================================================== */
+@media (min-width: 1024px) {
+  .brands {
+    padding-block: 56px;
+  }
+
+  .brands__list {
+    justify-content: space-between; /* в макете логотипы распределены по всей ширине */
+    flex-wrap: nowrap; /* на десктопе — точно один ряд */
+    column-gap: 40px;
+    row-gap: 0;
+  }
+
+  .brands__logo {
+    height: 28px;
+  }
+
+  .brands__svg--adidas {
+    height: 45px;
+  }
+
+  .brands__svg--apple {
+    height: 50px;
+  }
+}
