@@ -74,3 +74,83 @@ function handleHeaderScroll() {
 
 handleHeaderScroll(); // проверка при старте (при перезагрузке скролл может быть сохранён)
 window.addEventListener('scroll', handleHeaderScroll, { passive: true });
+/* ==========================================================================
+   Contact Form Validation & Submission
+   ========================================================================== */
+const contactForm = document.getElementById('contact-form');
+
+if (contactForm) {
+  const nameInput = document.getElementById('user-name');
+  const emailInput = document.getElementById('user-email');
+  const statusBox = contactForm.querySelector('.form-status');
+
+  // Функция проверки валидности email
+  function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  // Показ ошибки у конкретного поля
+  function showError(input, message) {
+    input.classList.add('is-invalid');
+    const errorEl = input.parentElement.querySelector('.form-error');
+    if (errorEl) {
+      errorEl.textContent = message;
+      errorEl.classList.add('is-visible');
+    }
+  }
+
+  // Очистка ошибки
+  function clearError(input) {
+    input.classList.remove('is-invalid');
+    const errorEl = input.parentElement.querySelector('.form-error');
+    if (errorEl) {
+      errorEl.textContent = '';
+      errorEl.classList.remove('is-visible');
+    }
+  }
+
+  // Снятие ошибок «на лету» при вводе текста
+  nameInput.addEventListener('input', () => clearError(nameInput));
+  emailInput.addEventListener('input', () => clearError(emailInput));
+
+  // Обработка отправки формы
+  contactForm.addEventListener('submit', (event) => {
+    event.preventDefault(); // Останавливаем перезагрузку страницы
+    statusBox.textContent = '';
+    statusBox.className = 'form-status';
+
+    let hasErrors = false;
+
+    // Валидация имени
+    if (!nameInput.value.trim()) {
+      showError(nameInput, 'Please enter your name');
+      hasErrors = true;
+    }
+
+    // Валидация email
+    if (!emailInput.value.trim()) {
+      showError(emailInput, 'Please enter your email');
+      hasErrors = true;
+    } else if (!isValidEmail(emailInput.value.trim())) {
+      showError(emailInput, 'Please enter a valid email address');
+      hasErrors = true;
+    }
+
+    if (hasErrors) return;
+
+    // Имитация асинхронной отправки данных (AJAX / Fetch)
+    const submitBtn = contactForm.querySelector('.form-submit');
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+
+    // Эмулируем ответ сервера через 1 секунду
+    setTimeout(() => {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Submit';
+      contactForm.reset();
+
+      statusBox.textContent = 'Thank you! Your message has been sent successfully.';
+      statusBox.classList.add('is-success');
+    }, 1000);
+  });
+}

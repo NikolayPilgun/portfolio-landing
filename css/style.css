@@ -800,3 +800,141 @@ body {
     padding: 36px;
   }
 }
+/* ==========================================================================
+   Footer & Contact Form (Mobile Base)
+   ========================================================================== */
+.footer {
+  padding-block: 60px 80px;
+  background-color: var(--color-bg);
+}
+
+.footer__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+/* --- Левая колонка: контент --- */
+.footer__title {
+  font-size: clamp(2rem, 1.5rem + 2.5vw, 3.25rem);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--color-text-main);
+  margin-bottom: 20px;
+}
+
+.footer__description {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  max-width: 480px;
+  margin-bottom: 32px;
+}
+/* --- Соцсети --- */
+.socials {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.socials__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  color: var(--color-text-main);
+  transition:
+    transform var(--transition-default),
+    color var(--transition-default);
+}
+
+.socials__icon {
+  width: 22px;
+  height: 22px;
+}
+
+.socials__link:hover {
+  color: var(--color-accent-red);
+  transform: translateY(-2px);
+}
+/* --- Правая колонка: Форма --- */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 520px;
+}
+.form-group {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.form-input {
+  width: 100%;
+  padding: 18px 24px;
+  font-size: 1rem;
+  font-family: var(--font-family-base);
+  color: var(--color-text-main);
+  background-color: var(--color-surface); /* Тот самый светло-серый фон из макета #F3F3F3 */
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  outline: none;
+  transition:
+    border-color var(--transition-default),
+    background-color var(--transition-default);
+}
+.form-input::placeholder {
+  color: var(--color-text-muted);
+}
+.form-input:focus {
+  background-color: var(--color-bg);
+  border-color: var(--color-text-main);
+}
+/* Ошибка валидации */
+.form-input.is-invalid {
+  border-color: var(--color-accent-red);
+  background-color: #fff6f5;
+}
+
+.form-error {
+  display: none;
+  font-size: 0.8125rem;
+  color: var(--color-accent-red);
+  margin-top: 6px;
+  margin-left: 4px;
+}
+
+.form-error.is-visible {
+  display: block;
+}
+
+.form-submit {
+  align-self: flex-start;
+  margin-top: 8px;
+}
+/* Статус отправки */
+.form-status {
+  margin-top: 12px;
+  font-size: 0.9375rem;
+  font-weight: var(--fw-semibold);
+}
+
+.form-status.is-success {
+  color: var(--color-accent-green);
+}
+/* ==========================================================================
+   Footer — Desktop (1024px+)
+   ========================================================================== */
+@media (min-width: 1024px) {
+  .footer {
+    padding-block: 100px 120px;
+  }
+
+  .footer__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Две равные колонки */
+    gap: 80px;
+    align-items: start;
+  }
+}
