@@ -582,3 +582,95 @@ body {
     font-size: 1rem;
   }
 }
+/* ==========================================================================
+   Recent Projects Section (Mobile Base)
+   ========================================================================== */
+.projects {
+  padding-block: 60px;
+}
+.projects__title {
+  font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--color-text-main);
+  text-align: center;
+  margin-bottom: 40px;
+}
+.projects__list {
+  display: grid;
+  grid-template-columns: 1fr; /* 1 колонка на мобилке */
+  gap: 32px;
+}
+.projects__link {
+  display: block;
+  color: inherit;
+}
+.projects__image-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3; /* та же пропорция, что в макете */
+  overflow: hidden;
+  background-color: var(--color-surface);
+}
+.projects__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.projects__link:hover .projects__image {
+  transform: scale(1.04);
+}
+.projects__info {
+  margin-top: 16px;
+}
+.projects__name {
+  font-size: 1.125rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  color: var(--color-text-main);
+  margin-bottom: 4px;
+}
+
+.projects__category {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+/* ==========================================================================
+   Recent Projects — Tablet (768px+)
+   ========================================================================== */
+@media (min-width: 768px) {
+  .projects {
+    padding-block: 80px;
+  }
+
+  .projects__title {
+    margin-bottom: 56px;
+  }
+
+  .projects__list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+}
+
+/* ==========================================================================
+   Recent Projects — Desktop (1024px+)
+   ========================================================================== */
+@media (min-width: 1024px) {
+  .projects {
+    padding-block: 100px;
+  }
+
+  .projects__list {
+    grid-template-columns: repeat(3, 1fr); /* 3 колонки → 2 ряда */
+    gap: 32px 40px;
+  }
+
+  .projects__name {
+    font-size: 1.25rem;
+  }
+}
