@@ -24,6 +24,20 @@
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
+    <!-- ========================================================================
+       SVG Sprite: все иконки проекта
+       Инлайн, чтобы не было лишних HTTP-запросов и работали CSS-стили
+       ======================================================================== -->
+    <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true">
+      <!-- Звезда рейтинга -->
+      <symbol id="icon-star" viewBox="0 0 24 24">
+        <path
+          d="M12 2.4l2.95 5.98 6.6.96-4.78 4.66 1.13 6.57L12 17.47l-5.9 3.1 1.13-6.57L2.45 9.34l6.6-.96L12 2.4z"
+          fill="currentColor"
+        />
+      </symbol>
+    </svg>
+
     <header class="header">
       <div class="container header__inner">
         <a class="header__logo" href="/" aria-label="Homepage">Logo</a>
@@ -427,6 +441,305 @@
                   <p class="projects__category">UI, Art drection</p>
                 </div>
               </a>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <!-- ======================================================================
+           Client Testimonials Section
+           ====================================================================== -->
+      <section class="testimonials" aria-labelledby="testimonials-title">
+        <div class="container">
+          <h2 id="testimonials-title" class="testimonials__title">Client Testimonials</h2>
+
+          <ul class="testimonials__list">
+            <!-- Карточка 1 -->
+            <li>
+              <figure class="testimonial">
+                <blockquote class="testimonial__quote">
+                  <p>
+                    This is a template Figma file, turned into code using Anima. Learn more at
+                    AnimaApp.com
+                  </p>
+                </blockquote>
+
+                <figcaption class="testimonial__author">
+                  <img
+                    class="testimonial__avatar"
+                    src="assets/images/avatar-gemma.png"
+                    alt="Photo of Gemma Nolen"
+                    width="48"
+                    height="48"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div class="testimonial__meta">
+                    <span
+                      class="testimonial__rating"
+                      role="img"
+                      aria-label="Rating: 5 out of 5 stars"
+                    >
+                      <svg class="testimonial__star" aria-hidden="true">
+                        <use href="#icon-star"></use>
+                      </svg>
+                      <svg class="testimonial__star" aria-hidden="true">
+                        <use href="#icon-star"></use>
+                      </svg>
+                      <svg class="testimonial__star" aria-hidden="true">
+                        <use href="#icon-star"></use>
+                      </svg>
+                      <svg class="testimonial__star" aria-hidden="true">
+                        <use href="#icon-star"></use>
+                      </svg>
+                      <svg class="testimonial__star" aria-hidden="true">
+                        <use href="#icon-star"></use>
+                      </svg>
+                    </span>
+                    <span class="testimonial__name">Gemma Nolen</span>
+                    <cite class="testimonial__company">Google</cite>
+                  </div>
+                </figcaption>
+              </figure>
+            </li>
+            <!-- Карточка 2 -->
+            <li>
+              <figure class="testimonial">
+                <blockquote class="testimonial__quote">
+                  <p>
+                    This is a template Figma file, turned into code using Anima. Learn more at
+                    AnimaApp.com
+                  </p>
+                </blockquote>
+
+                <figcaption class="testimonial__author">
+                  <img
+                    class="testimonial__avatar"
+                    src="assets/images/avatar-gemma.png"
+                    alt="Photo of Gemma Nolen"
+                    width="48"
+                    height="48"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div class="testimonial__meta">
+                    <span
+                      class="testimonial__rating"
+                      role="img"
+                      aria-label="Rating: 5 out of 5 stars"
+                    >
+                      <svg class="testimonial__star" aria-hidden="true">
+                        <use href="#icon-star"></use>
+                      </svg>
+                      <svg class="testimonial__star" aria-hidden="true">
+                        <use href="#icon-star"></use>
+                      </svg>
+                      <svg class="testimonial__star" aria-hidden="true">
+                        <use href="#icon-star"></use>
+                      </svg>
+                      <svg class="testimonial__star" aria-hidden="true">
+                        <use href="#icon-star"></use>
+                      </svg>
+                      <svg class="testimonial__star" aria-hidden="true">
+                        <use href="#icon-star"></use>
+                      </svg>
+                    </span>
+                    <span class="testimonial__name">Gemma Nolen</span>
+                    <cite class="testimonial__company">Google</cite>
+                  </div>
+                </figcaption>
+              </figure>
+            </li>
+            <!-- Карточка 3 -->
+            <li>
+              <figure class="testimonial">
+                <blockquote class="testimonial__quote">
+                  <p>
+                    This is a template Figma file, turned into code using Anima. Learn more at
+                    AnimaApp.com
+                  </p>
+                </blockquote>
+
+                <figcaption class="testimonial__author">
+                  <img
+                    class="testimonial__avatar"
+                    src="assets/images/avatar-gemma.png"
+                    alt="Photo of Gemma Nolen"
+                    width="48"
+                    height="48"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div class="testimonial__meta">
+                    <span
+                      class="testimonial__rating"
+                      role="img"
+                      aria-label="Rating: 5 out of 5 stars"
+                    >
+                      <svg class="testimonial__star" aria-hidden="true">
+                        <use href="#icon-star"></use>
+                      </svg>
+                      <svg class="testimonial__star" aria-hidden="true">
+                        <use href="#icon-star"></use>
+                      </svg>
+                      <svg class="testimonial__star" aria-hidden="true">
+                        <use href="#icon-star"></use>
+                      </svg>
+                      <svg class="testimonial__star" aria-hidden="true">
+                        <use href="#icon-star"></use>
+                      </svg>
+                      <svg class="testimonial__star" aria-hidden="true">
+                        <use href="#icon-star"></use>
+                      </svg>
+                    </span>
+                    <span class="testimonial__name">Gemma Nolen</span>
+                    <cite class="testimonial__company">Google</cite>
+                  </div>
+                </figcaption>
+              </figure>
+            </li>
+            <!-- Карточка 4 -->
+            <li>
+              <figure class="testimonial">
+                <blockquote class="testimonial__quote">
+                  <p>
+                    This is a template Figma file, turned into code using Anima. Learn more at
+                    AnimaApp.com
+                  </p>
+                </blockquote>
+
+                <figcaption class="testimonial__author">
+                  <img
+                    class="testimonial__avatar"
+                    src="assets/images/avatar-gemma.png"
+                    alt="Photo of Gemma Nolen"
+                    width="48"
+                    height="48"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div class="testimonial__meta">
+                    <span
+                      class="testimonial__rating"
+                      role="img"
+                      aria-label="Rating: 5 out of 5 stars"
+                    >
+                      <svg class="testimonial__star" aria-hidden="true">
+                        <use href="#icon-star"></use>
+                      </svg>
+                      <svg class="testimonial__star" aria-hidden="true">
+                        <use href="#icon-star"></use>
+                      </svg>
+                      <svg class="testimonial__star" aria-hidden="true">
+                        <use href="#icon-star"></use>
+                      </svg>
+                      <svg class="testimonial__star" aria-hidden="true">
+                        <use href="#icon-star"></use>
+                      </svg>
+                      <svg class="testimonial__star" aria-hidden="true">
+                        <use href="#icon-star"></use>
+                      </svg>
+                    </span>
+                    <span class="testimonial__name">Gemma Nolen</span>
+                    <cite class="testimonial__company">Google</cite>
+                  </div>
+                </figcaption>
+              </figure>
+            </li>
+            <!-- Карточка 5 -->
+            <li>
+              <figure class="testimonial">
+                <blockquote class="testimonial__quote">
+                  <p>
+                    This is a template Figma file, turned into code using Anima. Learn more at
+                    AnimaApp.com
+                  </p>
+                </blockquote>
+
+                <figcaption class="testimonial__author">
+                  <img
+                    class="testimonial__avatar"
+                    src="assets/images/avatar-gemma.png"
+                    alt="Photo of Gemma Nolen"
+                    width="48"
+                    height="48"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div class="testimonial__meta">
+                    <span
+                      class="testimonial__rating"
+                      role="img"
+                      aria-label="Rating: 5 out of 5 stars"
+                    >
+                      <svg class="testimonial__star" aria-hidden="true">
+                        <use href="#icon-star"></use>
+                      </svg>
+                      <svg class="testimonial__star" aria-hidden="true">
+                        <use href="#icon-star"></use>
+                      </svg>
+                      <svg class="testimonial__star" aria-hidden="true">
+                        <use href="#icon-star"></use>
+                      </svg>
+                      <svg class="testimonial__star" aria-hidden="true">
+                        <use href="#icon-star"></use>
+                      </svg>
+                      <svg class="testimonial__star" aria-hidden="true">
+                        <use href="#icon-star"></use>
+                      </svg>
+                    </span>
+                    <span class="testimonial__name">Gemma Nolen</span>
+                    <cite class="testimonial__company">Google</cite>
+                  </div>
+                </figcaption>
+              </figure>
+            </li>
+            <!-- Карточка 6 -->
+            <li>
+              <figure class="testimonial">
+                <blockquote class="testimonial__quote">
+                  <p>
+                    This is a template Figma file, turned into code using Anima. Learn more at
+                    AnimaApp.com
+                  </p>
+                </blockquote>
+
+                <figcaption class="testimonial__author">
+                  <img
+                    class="testimonial__avatar"
+                    src="assets/images/avatar-gemma.png"
+                    alt="Photo of Gemma Nolen"
+                    width="48"
+                    height="48"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div class="testimonial__meta">
+                    <span
+                      class="testimonial__rating"
+                      role="img"
+                      aria-label="Rating: 5 out of 5 stars"
+                    >
+                      <svg class="testimonial__star" aria-hidden="true">
+                        <use href="#icon-star"></use>
+                      </svg>
+                      <svg class="testimonial__star" aria-hidden="true">
+                        <use href="#icon-star"></use>
+                      </svg>
+                      <svg class="testimonial__star" aria-hidden="true">
+                        <use href="#icon-star"></use>
+                      </svg>
+                      <svg class="testimonial__star" aria-hidden="true">
+                        <use href="#icon-star"></use>
+                      </svg>
+                      <svg class="testimonial__star" aria-hidden="true">
+                        <use href="#icon-star"></use>
+                      </svg>
+                    </span>
+                    <span class="testimonial__name">Gemma Nolen</span>
+                    <cite class="testimonial__company">Google</cite>
+                  </div>
+                </figcaption>
+              </figure>
             </li>
           </ul>
         </div>

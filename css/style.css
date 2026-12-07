@@ -1,7 +1,18 @@
 /* css/style.css */
 /* ==========================================================================
+   SVG Sprite
+   ========================================================================== */
+.svg-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+/* ==========================================================================
    Accessibility Utilities
    ========================================================================== */
+
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -672,5 +683,120 @@ body {
 
   .projects__name {
     font-size: 1.25rem;
+  }
+}
+/* ==========================================================================
+   Testimonials Section (Mobile Base)
+   ========================================================================== */
+.testimonials {
+  padding-block: 60px;
+  background-color: var(--color-bg);
+}
+
+.testimonials__title {
+  font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  text-align: center;
+  color: var(--color-text-main);
+  margin-bottom: 40px;
+}
+
+.testimonials__list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+/* Карточка */
+.testimonial {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  height: 100%; /* чтобы одинаковые карточки в ряду были одной высоты */
+  padding: 32px;
+  background-color: var(--color-surface);
+}
+.testimonial__quote {
+  font-size: 1.0625rem;
+  font-weight: var(--fw-semibold);
+  line-height: 1.5;
+  color: var(--color-text-main);
+  letter-spacing: -0.01em;
+}
+.testimonial__author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto; /* прижимаем автора к низу — важно для длинных/коротких отзывов */
+}
+.testimonial__avatar {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: #d9d9d9; /* плейсхолдер, если картинки ещё нет */
+}
+.testimonial__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0; /* спасает от переполнения длинными именами */
+}
+.testimonial__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-text-main);
+}
+
+.testimonial__star {
+  width: 12px;
+  height: 12px;
+  display: block;
+}
+.testimonial__name {
+  font-size: 0.9375rem;
+  font-weight: var(--fw-bold);
+  line-height: 1.3;
+  color: var(--color-text-main);
+}
+
+.testimonial__company {
+  font-size: 0.875rem;
+  font-style: normal; /* сбрасываем курсив default <cite> */
+  line-height: 1.4;
+  color: var(--color-text-muted);
+}
+
+/* Tablet / Desktop */
+@media (min-width: 768px) {
+  .testimonials {
+    padding-block: 80px;
+  }
+
+  .testimonials__title {
+    margin-bottom: 56px;
+  }
+
+  .testimonials__list {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .testimonials {
+    padding-block: 100px;
+  }
+
+  .testimonials__list {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px 24px;
+  }
+
+  .testimonial {
+    padding: 36px;
   }
 }
