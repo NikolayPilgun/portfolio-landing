@@ -1,4 +1,14 @@
+# OS
 .DS_Store
 Thumbs.db
+
+# Editors
 .vscode/
+.idea/
+*.swp
+
+# Dependencies (если добавите сборщик)
+node_modules/
+
+# Logs
 *.log
